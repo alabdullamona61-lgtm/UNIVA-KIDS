@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>UNIVA KIDS</title>
+<style>
+:root{--ink:#44364f;--purple:#7458b8;--pink:#f58db8;--blue:#73c8e8;--yellow:#ffd56a;--mint:#87d7bd;--paper:#fffaf2}
+*{box-sizing:border-box} body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Tahoma,sans-serif;color:var(--ink);background:linear-gradient(150deg,#fff8ed,#f7efff 55%,#eaf9ff);min-height:100vh}
+button,input{font:inherit}.app{max-width:1100px;margin:auto;padding:20px}.brand{text-align:center;padding:25px 10px}.brand h1{font-size:clamp(42px,8vw,76px);margin:0;color:#5b3970;letter-spacing:2px}.brand p{margin:6px;color:#71839b}
+.card{background:#ffffffd9;border:1px solid #fff;border-radius:28px;padding:22px;box-shadow:0 15px 45px #725b8c18;backdrop-filter:blur(8px)}
+.setup{max-width:650px;margin:auto}.setup h2{text-align:center}.grid2{display:grid;grid-template-columns:1fr 1fr;gap:12px}.field{display:flex;flex-direction:column;gap:6px;margin:10px 0}.field input{border:1px solid #eadff0;border-radius:15px;padding:13px;background:#fff}
+.primary{border:0;border-radius:18px;padding:13px 18px;background:linear-gradient(135deg,var(--purple),#9a68ca);color:#fff;font-weight:700;cursor:pointer}.secondary{border:0;border-radius:18px;padding:12px 16px;background:#f3eafa;color:#684e82;cursor:pointer}
+.hidden{display:none!important}.top{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:16px}.profile{display:flex;align-items:center;gap:10px}.avatar{width:52px;height:52px;border-radius:50%;background:linear-gradient(135deg,var(--pink),var(--yellow));display:grid;place-items:center;font-size:26px}
+.level{background:#eee6fa;padding:7px 12px;border-radius:20px;font-weight:700}.progress{height:11px;background:#eee;border-radius:99px;overflow:hidden;margin-top:8px}.progress i{display:block;height:100%;width:12%;background:linear-gradient(90deg,var(--mint),var(--blue));border-radius:99px}
+.menu{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}.tile{min-height:135px;border:0;border-radius:25px;padding:18px;cursor:pointer;color:#473b50;text-align:center;font-weight:800;font-size:18px;box-shadow:0 10px 25px #5551}.tile b{display:block;font-size:42px;margin-bottom:7px}.school{background:#fff0a9}.games{background:#dff4ff}.videos{background:#ffe0ec}.draw{background:#e4f7e9}.quran{background:#e9e0ff}.english{background:#ffe8c8}.math{background:#dff7f2}.coloring{background:#f5e6ff}
+.panel{margin-top:18px}.panel h2{margin-top:0}.lesson-grid,.game-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}.mini{background:#fff;border:1px solid #eee3f2;border-radius:20px;padding:16px;min-height:105px}.mini strong{display:block;font-size:20px;margin-bottom:8px}.badge{display:inline-block;padding:5px 9px;border-radius:15px;background:#f1e9fa;font-size:12px}
+.quiz .question{font-size:22px;font-weight:800;text-align:center;margin:20px}.answers{display:grid;grid-template-columns:1fr 1fr;gap:10px}.answer{padding:15px;border:0;border-radius:18px;background:#f4edf9;cursor:pointer}
+.canvas-wrap{background:#fff;border-radius:22px;padding:10px}canvas{width:100%;height:360px;background:white;border:2px dashed #e5d7ef;border-radius:16px;touch-action:none}.tools{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0}.color{width:34px;height:34px;border-radius:50%;border:2px solid white;box-shadow:0 0 0 1px #aaa}
+.back{margin-bottom:12px}.footer{text-align:center;color:#9a8ba5;padding:25px;font-size:13px}
+@media(max-width:750px){.menu{grid-template-columns:repeat(2,1fr)}.lesson-grid,.game-grid{grid-template-columns:1fr 1fr}.grid2{grid-template-columns:1fr}.app{padding:12px}}
+</style>
+</head>
+<body>
+<div class="app">
+<section id="welcome">
+ <div class="brand"><h1>UNIVA KIDS</h1><p>YOUR SCHOOL, FULL OF COLOR ✨</p></div>
+ <div class="card setup">
+  <h2>أهلًا يا بطل 🌈</h2><p style="text-align:center">أول مرة؟ خلّنا نتعرّف عليك، بدون إيميل أو كلمة سر.</p>
+<div style="text-align:center;margin:16px 0">
+<label for="photo" style="cursor:pointer">
+<div id="photoPreview" style="width:110px;height:110px;margin:auto;border-radius:50%;background:#f2e8fa;display:grid;place-items:center;font-size:45px;border:5px solid white;box-shadow:0 5px 20px #7458b833">🧒</div>
+<span class="secondary" style="display:inline-block;margin-top:8px">📷 اختاري صورة الطفل</span>
+</label>
+<input id="photo" type="file" accept="image/*" style="display:none">
+</div>
+  <div class="field"><label>اسم الطفل</label><input id="name" placeholder="مثلاً: يوسف"></div>
+  <div class="grid2"><div class="field"><label>العمر</label><input id="age" type="number" min="3" max="10" placeholder="5"></div><div class="field"><label>الطول (اختياري)</label><input id="height" type="number" placeholder="110 سم"></div></div>
+  <button class="primary" style="width:100%;margin-top:12px" onclick="startQuiz()">ابدأ اختبار تحديد المستوى ⭐</button>
+ </div>
+</section>
+
+<section id="quiz" class="hidden">
+ <div class="brand"><h1 style="font-size:48px">UNIVA KIDS</h1></div>
+ <div class="card setup quiz">
+  <span class="badge">اختبار بسيط وممتع</span><div id="qtext" class="question"></div><div id="answers" class="answers"></div>
+ </div>
+</section>
+
+<section id="home" class="hidden">
+ <div class="top card"><div class="profile"><div class="avatar" id="avatar">🧒</div><div><b id="hello">مرحبًا</b><div id="ageText"></div></div></div><div><span id="level" class="level">KG1</span><div class="progress"><i></i></div></div></div>
+ <div class="menu">
+  <button class="tile school" onclick="openPanel('school')"><b>🏫</b>مدرستي</button>
+  <button class="tile games" onclick="openPanel('games')"><b>🎮</b>الألعاب</button>
+  <button class="tile videos" onclick="openPanel('videos')"><b>📺</b>الفيديوهات</button>
+  <button class="tile draw" onclick="openPanel('draw')"><b>🎨</b>ارسم والعب</button>
+  <button class="tile quran" onclick="openPanel('quran')"><b>🌙</b>القرآن</button>
+  <button class="tile english" onclick="openPanel('english')"><b>🔤</b>English</button>
+  <button class="tile math" onclick="openPanel('math')"><b>🔢</b>الرياضيات</button>
+  <button class="tile coloring" onclick="openPanel('activity')"><b>🖍️</b>أنشطة تفاعلية</button>
+ </div>
+ <div id="panel" class="panel hidden card"></div>
+ <div class="footer">UNIVA KIDS • تعلّم، العب، واكتشف 💛</div>
+</section>
+</div>
+<script>
+let child={name:'',age:5,height:'',photo:'',score:0,level:'KG1'}, qi=0;
+const qs=[
+ {q:'أي لون هو لون الشمس غالبًا؟ ☀️',a:['أصفر','بنفسجي','أسود','أخضر'],c:0},
+ {q:'كم تفاحة هنا؟ 🍎 🍎 🍎',a:['٢','٣','٥','١'],c:1},
+ {q:'أي حرف تبدأ به كلمة "بيت"؟',a:['ب','س','م','ر'],c:0},
+ {q:'What comes after A?',a:['C','B','Z','D'],c:1},
+ {q:'٢ + ٢ = ؟',a:['٣','٤','٥','٦'],c:1}
+];
+document.getElementById('photo').addEventListener('change',function(){
+ const f=this.files&&this.files[0]; if(!f)return;
+ const r=new FileReader();
+ r.onload=e=>{child.photo=e.target.result;document.getElementById('photoPreview').innerHTML='<img src="'+child.photo+'" style="width:100%;height:100%;object-fit:cover;border-radius:50%">';};
+ r.readAsDataURL(f);
+});
+function startQuiz(){let n=document.getElementById('name').value.trim();let a=+document.getElementById('age').value;if(!n||!a){alert('اكتبي اسم الطفل وعمره أول 🤍');return}child.name=n;child.age=a;child.height=document.getElementById('height').value;document.getElementById('welcome').classList.add('hidden');document.getElementById('quiz').classList.remove('hidden');showQ()}
+function showQ(){let q=qs[qi];document.getElementById('qtext').textContent=q.q;let box=document.getElementById('answers');box.innerHTML='';q.a.forEach((x,i)=>{let b=document.createElement('button');b.className='answer';b.textContent=x;b.onclick=()=>{if(i===q.c)child.score++;qi++;qi<qs.length?showQ():finishQuiz()};box.appendChild(b)})}
+function finishQuiz(){if(child.age<=4)child.level='KG1';else if(child.age<=5)child.level=child.score>=3?'KG2':'KG1';else child.level=child.score>=4?'Grade 1':(child.score>=2?'KG2':'KG1');localStorage.setItem('univaChild',JSON.stringify(child));showHome()}
+function showHome(){document.getElementById('welcome').classList.add('hidden');document.getElementById('quiz').classList.add('hidden');document.getElementById('home').classList.remove('hidden');document.getElementById('hello').textContent='هلا '+child.name+' 👋';document.getElementById('ageText').textContent='العمر: '+child.age+' سنوات';document.getElementById('level').textContent=child.level;
+const av=document.getElementById('avatar');
+if(child.photo) av.innerHTML='<img src="'+child.photo+'" style="width:100%;height:100%;object-fit:cover;border-radius:50%">';
+}
+const lessons={
+ school:[['الحروف العربية','أ ب ت ث — تعرّف على شكل الحرف وصوته 🔊'],['الأرقام','١ ٢ ٣ ٤ ٥ — عدّ الأشياء حولك'],['الألوان','أحمر، أزرق، أصفر، أخضر 🌈'],['الكلمات','بيت • قمر • كتاب • وردة'],['الأشكال','دائرة • مربع • مثلث'],['العالم حولي','الحيوانات، الفواكه، المهن والطبيعة']],
+ quran:[['الفاتحة','تعلّم السورة آية آية مع التكرار'],['قصار السور','الإخلاص • الفلق • الناس'],['أذكار صغيرة','بسم الله • الحمد لله • سبحان الله'],['آداب جميلة','السلام • الشكر • بر الوالدين']],
+ english:[['ABC','A B C D E — letters & sounds'],['Colors','red • blue • yellow • green'],['Numbers','one • two • three • four'],['Easy words','cat • sun • book • apple']],
+ math:[['العدّ','عدّ من ١ إلى ١٠'],['أكبر وأصغر','قارن بين مجموعتين'],['الجمع البسيط','١ + ١ ، ٢ + ١'],['الأشكال','○ □ △ ⭐']]
+};
+function openPanel(type){let p=document.getElementById('panel');p.classList.remove('hidden');if(type==='games'){p.innerHTML='<button class="secondary back" onclick="closePanel()">رجوع</button><h2>🎮 مدينة الألعاب التعليمية</h2><p>مجموعة ألعاب قصيرة تناسب المستوى '+child.level+'.</p><div class="game-grid">'+Array.from({length:40},(_,i)=>'<div class="mini"><strong>'+(i%4===0?'🔤':i%4===1?'🔢':i%4===2?'🧠':'🌈')+' لعبة '+(i+1)+'</strong>'+(i%4===0?'اختيار الحرف الصحيح':i%4===1?'عدّ واختار الرقم':i%4===2?'ذاكرة ومطابقة':'ألوان وأشكال')+'</div>').join('')+'</div>';return}
+ if(type==='videos'){p.innerHTML='<button class="secondary back" onclick="closePanel()">رجوع</button><h2>📺 فيديوهاتي التعليمية</h2><p>هنا نضع فيديوهات YouTube Kids التعليمية المختارة حسب العمر والمستوى.</p><div class="lesson-grid"><div class="mini"><strong>🔤 الحروف</strong>فيديو نطق وترديد</div><div class="mini"><strong>🔢 الأرقام</strong>عدّ مع الأغنية</div><div class="mini"><strong>🎵 تحرّك وقلّد</strong>نشاط حركة وتفاعل</div></div>';return}
+ if(type==='draw'){p.innerHTML='<button class="secondary back" onclick="closePanel()">رجوع</button><h2>🎨 سبورتي</h2><div class="tools"><button class="color" style="background:#222" onclick="pen(\'#222\')"></button><button class="color" style="background:#f06292" onclick="pen(\'#f06292\')"></button><button class="color" style="background:#42a5f5" onclick="pen(\'#42a5f5\')"></button><button class="color" style="background:#66bb6a" onclick="pen(\'#66bb6a\')"></button><button class="secondary" onclick="clearCanvas()">مسح</button></div><div class="canvas-wrap"><canvas id="board"></canvas></div>';setTimeout(initCanvas,20);return}
+ if(type==='activity'){p.innerHTML='<button class="secondary back" onclick="closePanel()">رجوع</button><h2>🖍️ الأنشطة التفاعلية</h2><div class="lesson-grid"><div class="mini"><strong>🎵 قلّد الحركة</strong>شاهد، اسمع، ثم تحرّك</div><div class="mini"><strong>🖍️ أوراق تلوين</strong>حيوانات وأرقام وحروف</div><div class="mini"><strong>🔎 ابحث واعثر</strong>اكتشف الشكل أو الحرف المطلوب</div><div class="mini"><strong>🧩 طابق الصور</strong>وصل الكلمة بالصورة</div></div>';return}
+ let arr=lessons[type]||lessons.school;p.innerHTML='<button class="secondary back" onclick="closePanel()">رجوع</button><h2>'+({school:'🏫 مدرستي',quran:'🌙 القرآن',english:'🔤 English',math:'🔢 الرياضيات'}[type])+'</h2><p>المحتوى المعروض مناسب لمستوى <b>'+child.level+'</b>.</p><div class="lesson-grid">'+arr.map(x=>'<div class="mini"><strong>'+x[0]+'</strong>'+x[1]+'</div>').join('')+'</div>'}
+function closePanel(){document.getElementById('panel').classList.add('hidden');scrollTo({top:0,behavior:'smooth'})}
+let ctx,drawing=false,ink='#222';
+function pen(c){ink=c}
+function initCanvas(){let c=document.getElementById('board'),r=c.getBoundingClientRect();c.width=r.width*devicePixelRatio;c.height=360*devicePixelRatio;ctx=c.getContext('2d');ctx.scale(devicePixelRatio,devicePixelRatio);ctx.lineWidth=5;ctx.lineCap='round';function pos(e){let r=c.getBoundingClientRect(),t=e.touches?e.touches[0]:e;return [t.clientX-r.left,t.clientY-r.top]}c.onpointerdown=e=>{drawing=true;let [x,y]=pos(e);ctx.beginPath();ctx.moveTo(x,y)};c.onpointermove=e=>{if(!drawing)return;let[x,y]=pos(e);ctx.strokeStyle=ink;ctx.lineTo(x,y);ctx.stroke()};c.onpointerup=()=>drawing=false;c.onpointerleave=()=>drawing=false}
+function clearCanvas(){if(ctx){let c=document.getElementById('board');ctx.clearRect(0,0,c.width,c.height)}}
+let saved=localStorage.getItem('univaChild');if(saved){try{child=JSON.parse(saved);showHome()}catch(e){}}
+</script>
+</body></html>
